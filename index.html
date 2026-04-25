@@ -1,0 +1,616 @@
+<div style="background: var(--color-background-primary); min-height: 100vh; margin: 0; padding: 0;">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body { font-family: var(--font-sans); }
+
+.app-container {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.toggle-header {
+  background: var(--color-background-secondary);
+  border-bottom: 1px solid var(--color-border-tertiary);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.toggle-btn {
+  padding: 10px 28px;
+  border: 1px solid var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: var(--color-background-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--border-radius-md);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.sites-container {
+  flex: 1;
+  width: 100vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.site-view {
+  display: none;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+.site-view.active {
+  display: block;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============ SIMPLE SITE ============ */
+.simple-navbar {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.simple-logo {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.simple-nav-links {
+  display: none;
+}
+
+.simple-hero {
+  background: white;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.simple-hero-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.simple-hero-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.simple-button {
+  background: #0066cc;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+  transition: background 0.2s;
+}
+
+.simple-button:active {
+  background: #0052a3;
+  transform: scale(0.98);
+}
+
+.simple-services {
+  padding: 32px 16px;
+  background: white;
+}
+
+.simple-services-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.simple-services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.simple-service-item {
+  padding: 16px 12px;
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.simple-service-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.simple-service-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.simple-footer {
+  background: #2c3e50;
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* ============ ADVANCED SITE ============ */
+.advanced-navbar {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--color-border-tertiary);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.advanced-logo {
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1e40af, #0369a1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.advanced-nav-links {
+  display: none;
+}
+
+.advanced-hero {
+  padding: 40px 16px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-background-primary) 0%, var(--color-background-secondary) 100%);
+}
+
+.advanced-hero-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.advanced-hero-subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.advanced-button {
+  background: linear-gradient(135deg, #1e40af, #0369a1);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+}
+
+.advanced-button:active {
+  transform: scale(0.98);
+}
+
+.advanced-hero-image {
+  width: 120px;
+  height: 120px;
+  margin: 24px auto 0;
+  background: linear-gradient(135deg, #dbeafe, #bae6fd);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.advanced-features {
+  padding: 40px 16px;
+  background: var(--color-background-primary);
+}
+
+.advanced-features-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.advanced-features-subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.advanced-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.advanced-feature-card {
+  padding: 20px 16px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border-tertiary);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.advanced-feature-card:active {
+  transform: scale(0.98);
+}
+
+.advanced-feature-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #dbeafe, #bae6fd);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 12px;
+}
+
+.advanced-feature-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.advanced-feature-desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.advanced-cta {
+  padding: 40px 16px;
+  background: linear-gradient(135deg, #dbeafe, var(--color-background-secondary));
+  text-align: center;
+}
+
+.advanced-cta-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.advanced-cta-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.advanced-footer {
+  background: var(--color-background-secondary);
+  border-top: 1px solid var(--color-border-tertiary);
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.advanced-footer-text {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .toggle-header {
+    padding: 16px 20px;
+  }
+
+  .simple-navbar, .advanced-navbar {
+    padding: 16px 28px;
+  }
+
+  .simple-logo, .advanced-logo {
+    font-size: 18px;
+  }
+
+  .simple-nav-links, .advanced-nav-links {
+    display: flex;
+  }
+
+  .simple-nav-links {
+    gap: 20px;
+    font-size: 13px;
+  }
+
+  .advanced-nav-links {
+    gap: 32px;
+  }
+
+  .advanced-nav-link {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+  }
+
+  .advanced-nav-link:hover {
+    color: var(--color-text-primary);
+    border-bottom-color: #1e40af;
+  }
+
+  .simple-hero {
+    padding: 60px 28px;
+  }
+
+  .simple-hero-title {
+    font-size: 32px;
+  }
+
+  .simple-hero-text {
+    font-size: 15px;
+  }
+
+  .simple-services {
+    padding: 48px 28px;
+  }
+
+  .simple-services-title {
+    font-size: 24px;
+  }
+
+  .simple-services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .advanced-hero {
+    padding: 80px 28px 60px;
+  }
+
+  .advanced-hero-title {
+    font-size: 42px;
+  }
+
+  .advanced-hero-subtitle {
+    font-size: 16px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .advanced-hero-image {
+    width: 450px;
+    height: 280px;
+    font-size: 80px;
+    margin-top: 40px;
+  }
+
+  .advanced-features {
+    padding: 64px 28px;
+  }
+
+  .advanced-features-title {
+    font-size: 36px;
+  }
+
+  .advanced-features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .advanced-feature-card {
+    padding: 32px 24px;
+  }
+
+  .advanced-feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #1e40af;
+    box-shadow: 0 12px 24px rgba(30, 64, 175, 0.1);
+  }
+
+  .advanced-cta {
+    padding: 64px 28px;
+  }
+
+  .advanced-cta-title {
+    font-size: 32px;
+  }
+
+  .advanced-footer {
+    padding: 32px 28px;
+  }
+}
+</style>
+
+<div class="app-container">
+  <div class="toggle-header">
+    <button class="toggle-btn" id="toggleBtn">After</button>
+  </div>
+
+  <div class="sites-container">
+    <!-- SIMPLE SITE -->
+    <div class="site-view active" id="simple-view">
+      <div class="simple-navbar">
+        <div class="simple-logo">PlumberPro</div>
+      </div>
+
+      <div class="simple-hero">
+        <div class="simple-hero-title">Plumbing Services</div>
+        <div class="simple-hero-text">Fast, reliable repairs and installations.</div>
+        <button class="simple-button">Call Now</button>
+      </div>
+
+      <div class="simple-services">
+        <div class="simple-services-title">What We Offer</div>
+        <div class="simple-services-grid">
+          <div class="simple-service-item">
+            <div class="simple-service-icon">🔧</div>
+            <div class="simple-service-name">Repairs</div>
+          </div>
+          <div class="simple-service-item">
+            <div class="simple-service-icon">🚰</div>
+            <div class="simple-service-name">Installation</div>
+          </div>
+          <div class="simple-service-item">
+            <div class="simple-service-icon">🛁</div>
+            <div class="simple-service-name">Maintenance</div>
+          </div>
+          <div class="simple-service-item">
+            <div class="simple-service-icon">🔍</div>
+            <div class="simple-service-name">Inspection</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="simple-footer">
+        <p>© 2024 PlumberPro. Licensed & Insured.</p>
+      </div>
+    </div>
+
+    <!-- ADVANCED SITE -->
+    <div class="site-view" id="advanced-view">
+      <div class="advanced-navbar">
+        <div class="advanced-logo">PlumberPro</div>
+      </div>
+
+      <div class="advanced-hero">
+        <div class="advanced-hero-title">Expert Plumbing Solutions</div>
+        <div class="advanced-hero-subtitle">Professional services for your home. Same-day emergency response available.</div>
+        <button class="advanced-button">Schedule Service</button>
+        <div class="advanced-hero-image">🚰</div>
+      </div>
+
+      <div class="advanced-features">
+        <div class="advanced-features-title">Our Services</div>
+        <div class="advanced-features-subtitle">Comprehensive solutions for all your plumbing needs</div>
+        <div class="advanced-features-grid">
+          <div class="advanced-feature-card">
+            <div class="advanced-feature-icon">🔧</div>
+            <div class="advanced-feature-name">Emergency Repairs</div>
+            <div class="advanced-feature-desc">24/7 rapid response with professional solutions.</div>
+          </div>
+          <div class="advanced-feature-card">
+            <div class="advanced-feature-icon">🚰</div>
+            <div class="advanced-feature-name">New Installations</div>
+            <div class="advanced-feature-desc">Expert fixtures with comprehensive warranties.</div>
+          </div>
+          <div class="advanced-feature-card">
+            <div class="advanced-feature-icon">🛁</div>
+            <div class="advanced-feature-name">Preventive Care</div>
+            <div class="advanced-feature-desc">Regular inspections to prevent costly issues.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="advanced-cta">
+        <div class="advanced-cta-title">Ready to get started?</div>
+        <div class="advanced-cta-text">Contact us for a free consultation and quote.</div>
+        <button class="advanced-button">Get Free Quote</button>
+      </div>
+
+      <div class="advanced-footer">
+        <p class="advanced-footer-text">© 2024 PlumberPro. Licensed, Insured & Bonded. Available 24/7.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const toggleBtn = document.getElementById('toggleBtn');
+const simpleView = document.getElementById('simple-view');
+const advancedView = document.getElementById('advanced-view');
+let isSimpleActive = true;
+
+toggleBtn.addEventListener('click', () => {
+  isSimpleActive = !isSimpleActive;
+  
+  if (isSimpleActive) {
+    simpleView.classList.add('active');
+    advancedView.classList.remove('active');
+    toggleBtn.textContent = 'After';
+  } else {
+    advancedView.classList.add('active');
+    simpleView.classList.remove('active');
+    toggleBtn.textContent = 'Before';
+  }
+  
+  // Scroll to top
+  document.querySelector('.sites-container').scrollTop = 0;
+});
+</script>
+
+</div>
